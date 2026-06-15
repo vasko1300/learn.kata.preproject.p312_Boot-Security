@@ -36,7 +36,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void saveUser(User user, List<Long> roleIds) {
+    public boolean saveUser(User user, List<Long> roleIds) {
         if (user.getId() != null && user.getId() > 0) { // Новый пользователь
             User existingUser = userDao.findById(user.getId())
                     .orElseThrow(() -> new RuntimeException("User not found with id: " + user.getId()));
@@ -62,6 +62,7 @@ public class UserServiceImpl implements UserService {
             user.setRoles(roleService.convertIdsToRoles(roleIds));
             userDao.save(user);
         }
+        return false;
     }
 
     @Override

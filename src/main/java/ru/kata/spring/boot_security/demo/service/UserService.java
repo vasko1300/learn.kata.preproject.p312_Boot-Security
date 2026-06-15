@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface UserService {
     void updateProfile(User user);
-    void saveUser(User user, List<Long> roleIds);
+    boolean saveUser(User user, List<Long> roleIds);
     void deleteById(Long id);
     List<User> findAll();
     User findById(Long id);

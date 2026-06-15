@@ -42,11 +42,13 @@ public class UserDaoImpl implements UserDao {
     }
 
     @Override
-    public void save(User user) {
+    public boolean save(User user) {
         if (user.getId() == null) {
             entityManager.persist(user);
+            return true;
         } else {
             entityManager.merge(user);
+            return true;
         }
     }
 

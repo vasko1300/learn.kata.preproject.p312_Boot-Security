@@ -12,7 +12,7 @@ public interface UserDao {
 
     Optional<User> findById(Long id);
 
-    void save(User existingUser);
+    boolean save(User existingUser);
 
     void deleteById(Long id);
 
